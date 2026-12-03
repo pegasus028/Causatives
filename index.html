@@ -105,8 +105,14 @@ select,input[type=text]{font:inherit;font-size:20px;padding:12px;border:2px soli
 .tree .on{color:var(--navy);border-color:var(--navy);background:var(--goldf)}
 @media(max-width:520px){.tree{grid-template-columns:1fr 1fr}.top .brand{font-size:17px}}
 @media(max-width:520px){body.ingame .top .brand{font-size:0}body.ingame .top .brand small{font-size:13px}}
+@media(max-width:400px){body.ingame .top .brand{display:none}body.ingame .top{justify-content:flex-end}}
 .ibtn{min-width:44px;height:44px}.rule summary{padding:10px 0}.w,.bk{min-width:44px}
 .sent,.ctx,.fb{scroll-margin-top:80px}
+.ibtn.menu{font-size:15px;padding:0 12px;white-space:nowrap}
+#leaveBox{position:fixed;inset:0;background:rgba(10,20,35,.55);z-index:120;display:flex;align-items:center;justify-content:center;padding:16px}
+#leaveBox.hide{display:none!important}
+#leaveBox .lcard{background:#fff;border-radius:18px;padding:22px;max-width:420px;width:100%;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+@media(max-width:430px){#streakP{display:none!important}.ibtn.menu{font-size:13px;padding:0 9px}.pill{padding:5px 8px;font-size:14px}}
 footer{margin-top:26px;color:var(--mut);font-size:14px;text-align:center}
 </style>
 </head>
@@ -117,9 +123,10 @@ footer{margin-top:26px;color:var(--mut);font-size:14px;text-align:center}
   <span class="pill hide" id="scoreP">⭐ <span id="score">0</span></span>
   <span class="pill hide" id="streakP">🔥 <span id="streak">0</span></span>
   <button class="ibtn" id="soundBtn" title="Sound on/off" aria-label="Sound on or off">🔔</button>
-  <button class="ibtn hide" id="homeBtn" title="Leave" aria-label="Leave">✕</button>
+  <button class="ibtn menu hide" id="homeBtn" title="Main menu" aria-label="Main menu">🏠 Main menu</button>
 </div>
 <div id="thumb">👍</div><div id="pts"></div>
+<div id="leaveBox" class="hide" role="dialog" aria-modal="true" aria-labelledby="leaveQ"><div class="lcard"><h2 id="leaveQ">Go back to the main menu?</h2><p class="lead" id="leaveMsg"></p><div class="btns" style="justify-content:center"><button class="btn ghost" id="leaveNo">Stay</button><button class="btn" id="leaveYes">🏠 Main menu</button></div></div></div>
 <div class="wrap">
 
 <!-- HOME -->
@@ -131,7 +138,7 @@ footer{margin-top:26px;color:var(--mut);font-size:14px;text-align:center}
     <div class="tree" aria-hidden="true"><div>ACTIVE<br>she did it</div><div>PLAIN PASSIVE<br>be + V3</div><div>CAUSATIVE<br>arranged</div><div>CAUSATIVE<br>bad experience</div></div>
     <div class="modes">
       <button class="mode train" id="goTrain"><span class="em">🧪</span><b>Training</b><span>Practise one lab at a time. No clock, no points.</span></button>
-      <button class="mode solo" id="goSolo"><span class="em">🎮</span><b>Solo Game</b><span>All seven labs in a random cycle. Points and streaks.</span></button>
+      <button class="mode solo" id="goSolo"><span class="em">🎮</span><b>Solo Game</b><span>10 minutes. All seven labs mixed at random. Points and streaks.</span></button>
       <button class="mode class" id="goClass"><span class="em">🏆</span><b>Class Game</b><span>Sign in, wait for T.Chris to start the clock, climb the leaderboard.</span></button>
     </div>
   </div>
@@ -154,7 +161,7 @@ footer{margin-top:26px;color:var(--mut);font-size:14px;text-align:center}
   </div>
   <div class="card"><h2>How to score</h2>
     <p>First try <b>+10</b> · second try <b>+5</b> · a two-step question all right first time <b>+5 bonus</b>. Wrong twice: we show the answer and you move on.</p>
-    <p class="lead" style="margin-top:6px">The seven labs come in a random mix, never the same lab twice in a row: tree, V3 spotter, sandwich builder, time machine, twin trap, questions and form fixer. One full cycle is every question once; then you can keep going.</p></div>
+    <p class="lead" style="margin-top:6px">The seven labs come in a random mix, never the same lab twice in a row: tree, V3 spotter, sandwich builder, time machine, twin trap, questions and form fixer. Solo Game lasts 10 minutes, with a new random order every time. Class Game runs until your teacher stops it.</p></div>
 </section>
 
 <!-- WAIT -->
@@ -195,7 +202,7 @@ footer{margin-top:26px;color:var(--mut);font-size:14px;text-align:center}
 </div>
 
 <script src="config.js?v=2"></script>
-<script src="data.js?v=3"></script>
+<script src="data.js?v=4"></script>
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -288,7 +295,8 @@ function cycleQueue(prev){ /* random cycle through all items; never the same lab
   }
   return q;
 }
-function fresh(mode,name,lab){ return {mode,name:name||'',lab:lab||'',queue:mode==='train'?shuffle(byLab(lab)):cycleQueue(),qi:0,step:0,
+const SOLO_MS=10*60*1000;
+function fresh(mode,name,lab){ return {endAt:mode==='solo'?Date.now()+SOLO_MS:0,mode,name:name||'',lab:lab||'',queue:mode==='train'?shuffle(byLab(lab)):cycleQueue(),qi:0,step:0,
   score:0,asked:0,first:0,second:0,streak:0,bestStreak:0,cases:0,clean:true,epoch:'',tries:0,answered:false}; }
 const TKEY='causlab-train';
 function save(){ try{ if(S) localStorage.setItem(S.mode==='train'?TKEY:KEY,JSON.stringify(S)); }catch(e){} }
@@ -298,8 +306,8 @@ function show(v){ ['vHome','vJoin','vWait','vPlay','vDone'].forEach(x=>$(x).clas
 const game=()=>S&&S.mode!=='train';
 function hud(){
   $('homeBtn').classList.toggle('hide',!S && $('vJoin').classList.contains('hide'));
+  $('clock').classList.toggle('hide',!(S&&(S.mode==='class'||S.mode==='solo')));
   $('scoreP').classList.toggle('hide',!game()); $('streakP').classList.toggle('hide',!game());
-  $('clock').classList.toggle('hide',!(S&&S.mode==='class'));
   if(game()){ $('score').textContent=S.score; $('streak').textContent=S.streak; }
   document.body.classList.toggle('ingame',game());
   $('who').textContent=!S?'English 4 · Unit 6 · Who really did it?':S.mode==='train'?'Training · '+LAB[S.lab].name:(S.name?S.name:(S.mode==='class'?'Class Game':'Solo Game'));
@@ -325,13 +333,13 @@ let HAS_ROSTER=false, JOINMODE='solo', CONFIRM='';
 function openJoin(m){
   JOINMODE=m; $('joinMsg').textContent=''; $('joinBtn').disabled=false;
   $('joinTitle').textContent=m==='class'?'🏆 Class Game':'🎮 Solo Game';
-  $('joinLead').textContent=m==='class'?'Choose your name. Your score goes live on the board.':'Type a nickname (optional). Your score stays on this device.';
-  const roster=m==='class'&&HAS_ROSTER;
+  $('joinLead').textContent=m==='class'?'Choose your name. Your score goes live on the board.':'Choose your name. You have 10 minutes. Your score stays on this device.';
+  const roster=HAS_ROSTER;
   $('pick').classList.toggle('hide',!roster); $('name').classList.toggle('hide',roster);
   $('joinBtn').textContent=m==='class'?'Join the game':'Start';
   if(m==='class'&&!apiReady()) $('joinMsg').textContent='The class board is not connected yet. Use Solo Game.';
   show('vJoin'); hud();
-  if(m==='class'&&!HAS_ROSTER) loadRoster().then(()=>{ if(JOINMODE==='class'&&HAS_ROSTER){ $('pick').classList.remove('hide'); $('name').classList.add('hide'); } });
+  if(!HAS_ROSTER) loadRoster().then(()=>{ if(HAS_ROSTER&&!$('vJoin').classList.contains('hide')){ $('pick').classList.remove('hide'); $('name').classList.add('hide'); } });
 }
 $('backBtn').onclick=home;
 async function loadRoster(){
@@ -340,7 +348,9 @@ async function loadRoster(){
     if(r&&r.roster&&r.roster.length){ const p=$('pick'); r.roster.forEach(n=>{const o=document.createElement('option');o.value=o.textContent=n;p.appendChild(o);}); HAS_ROSTER=true; } }catch(e){}
 }
 async function join(){
-  if(JOINMODE==='solo'){ S=fresh('solo',$('name').value.trim().replace(/\s+/g,' ').slice(0,24)); save(); route(); return; }
+  if(JOINMODE==='solo'){ const sn=(HAS_ROSTER?$('pick').value:$('name').value).trim().replace(/\s+/g,' ').slice(0,24);
+    if(HAS_ROSTER&&!sn){ $('joinMsg').textContent='Choose your name first.'; return; }
+    S=fresh('solo',sn); save(); route(); return; }
   const n=(HAS_ROSTER?$('pick').value:$('name').value).trim().replace(/\s+/g,' ').slice(0,24);
   if(!n){ $('joinMsg').textContent=HAS_ROSTER?'Choose your name first.':'Type a nickname first.'; return; }
   if(!apiReady()){ $('joinMsg').textContent='The class board is not connected. Use Solo Game.'; return; }
@@ -357,16 +367,20 @@ async function join(){
 $('joinBtn').onclick=join;
 $('name').addEventListener('keydown',e=>{ if(e.key==='Enter') join(); });
 
-/* leave: training/solo leave at once; class asks twice (the score stays on the board) */
-let leaveArmed=null;
+/* Main menu: asks once in a box, then stops whatever is running (training, Solo Game, Class Game) and goes home */
+function goMenu(){
+  $('leaveBox').classList.add('hide');
+  try{ localStorage.removeItem(KEY); }catch(e){} clearTrain();
+  home(); window.scrollTo(0,0);
+}
 $('homeBtn').onclick=()=>{
-  const b=$('homeBtn');
-  if(S&&S.mode!=='train'&&!leaveArmed){ b.classList.add('sure'); b.textContent=S.mode==='class'?'Sign out?':'Quit?'; leaveArmed=setTimeout(()=>{leaveArmed=null;b.classList.remove('sure');b.textContent='✕';},4000); return; }
-  clearTimeout(leaveArmed); leaveArmed=null; b.classList.remove('sure'); b.textContent='✕';
-  if(S&&S.mode!=='train'){ try{localStorage.removeItem(KEY);}catch(e){} }
-  if(S&&S.mode==='train'){ clearTrain(); S=null; hud(); show('vHome'); drawLabs(); $('labsCard').classList.remove('hide'); return; }
-  home();
+  if(!S){ home(); return; }   /* sign-in screen: nothing to lose */
+  $('leaveMsg').textContent=S.mode==='solo'?'Your Solo Game stops now. Score so far: '+S.score+'.':S.mode==='class'?'You leave the Class Game. Your score stays on the board; sign in again with your name to carry on.':'You leave this lab. Your ticks for finished questions are kept.';
+  $('leaveBox').classList.remove('hide'); $('leaveNo').focus();
 };
+$('leaveNo').onclick=()=>$('leaveBox').classList.add('hide');
+$('leaveYes').onclick=goMenu;
+$('leaveBox').onclick=e=>{ if(e.target.id==='leaveBox') $('leaveBox').classList.add('hide'); };
 $('waitSoloBtn').onclick=()=>{ if(!S) return; S=fresh('solo',S.name); save(); route(); };
 $('waitOutBtn').onclick=()=>{ try{localStorage.removeItem(KEY);}catch(e){} home(); };
 
@@ -386,9 +400,12 @@ async function sync(){
   sending=false; if(dirty){dirty=false;sync();} else tick();
 }
 const remaining=()=>T.expirationMs-(Date.now()+T.skew);
-const roundLive=()=>S&&(S.mode!=='class'||(T.running&&remaining()>0));
+const soloLeft=()=>S&&S.mode==='solo'?S.endAt-Date.now():0;
+const roundLive=()=>S&&(S.mode==='train'||(S.mode==='solo'&&soloLeft()>0)||(S.mode==='class'&&T.running&&remaining()>0));
 function tick(){
-  const c=$('clock'); if(!S||S.mode!=='class') return;
+  const c=$('clock'); if(!S||S.mode==='train') return;
+  if(S.mode==='solo'){ const s=Math.max(0,Math.ceil(soloLeft()/1000)); c.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); c.className='pill'+(s<=30?' warn':'');
+    if(s<=0&&!$('vPlay').classList.contains('hide')) route(); return; }
   if(T.running&&remaining()>0){ const s=Math.floor(remaining()/1000); c.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); c.className='pill'+(s<=30?' warn':''); }
   else { c.textContent='--:--'; c.className='pill'; }
   const playing=!$('vPlay').classList.contains('hide'), waiting=!$('vWait').classList.contains('hide');
@@ -404,6 +421,7 @@ setInterval(async()=>{ if(!S||S.mode!=='class') return; pollN++;
 function route(){
   hud();
   if(!S){ show('vHome'); return; }
+  if(S.mode==='solo'&&soloLeft()<=0){ done(true); return; }
   if(!roundLive()){
     const over=T.expirationMs>0; if(over&&S.mode==='class'&&S.asked&&lastSent!==S.score+':'+S.asked) sync();
     $('waitTitle').innerHTML=over?'Time’s up!':'Waiting for the round to start';
@@ -414,19 +432,25 @@ function route(){
   if(S.qi>=S.queue.length){ done(); return; }
   show('vPlay'); render();
 }
-function done(){
+function done(timeUp){
+  if(timeUp){
+    let best=0; try{ best=+localStorage.getItem('causlab-best')||0; if(S.score>best) localStorage.setItem('causlab-best',S.score); }catch(e){}
+    $('doneTitle').textContent='⏰ Time’s up!'; $('doneBig').textContent='⭐ '+S.score;
+    $('doneMsg').textContent=S.first+' of '+S.asked+' steps right first time · best streak '+S.bestStreak+(S.score>best?' · a new personal best!':best?' · your best: '+best:'')+'.';
+    $('moreBtn').textContent='Play again (new questions)'; S.over=true; save(); show('vDone'); hud(); return;
+  }
   if(S.mode==='train'){
     $('doneTitle').textContent=LAB[S.lab].icon+' '+LAB[S.lab].name+': complete!';
     $('doneBig').textContent=S.first+' / '+S.asked; $('doneMsg').textContent='steps right first time ('+S.queue.length+' questions). Try the next lab, or play the Solo Game.';
     $('moreBtn').textContent='Do this lab again';
   } else {
     $('doneTitle').textContent='Every lab cleared!'; $('doneBig').textContent='⭐ '+S.score;
-    $('doneMsg').textContent=S.first+' of '+S.asked+' steps right first time · best streak '+S.bestStreak+'. Keep going for more points.';
+    $('doneMsg').textContent=S.first+' of '+S.asked+' steps right first time · best streak '+S.bestStreak+'. Keep going for more points'+(S.mode==='solo'?' while the clock runs.':'.');
     $('moreBtn').textContent='Keep going: another cycle';
   }
   show('vDone');
 }
-$('moreBtn').onclick=()=>{ if(S.mode==='train'){ S=fresh('train','',S.lab); save(); } else { S.queue=S.queue.concat(cycleQueue(ITEM[S.queue[S.queue.length-1]].lab)); save(); } route(); };
+$('moreBtn').onclick=()=>{ if(S.mode==='train'){ S=fresh('train','',S.lab); save(); } else if(S.mode==='solo'&&soloLeft()<=0){ S=fresh('solo',S.name); save(); } else { S.queue=S.queue.concat(cycleQueue(ITEM[S.queue[S.queue.length-1]].lab)); save(); } route(); };
 $('doneHome').onclick=()=>{ if(S&&S.mode==='train'){ clearTrain(); S=null; show('vHome'); hud(); drawLabs(); $('labsCard').classList.remove('hide'); } else home(); };
 
 /* ---------- key positions: each of 4 positions twice per 8 questions, never 3 in a row ---------- */
