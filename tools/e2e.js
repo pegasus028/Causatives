@@ -10,6 +10,7 @@ const shots = process.argv[2];
   p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/fonts|ERR_/.test(m.text())) errs.push(m.text()); });
   await p.goto('file://' + path.resolve(__dirname, '../index.html'));
   async function solveStep(wrongFirst) {
+    await p.waitForTimeout(470);
     const info = await p.evaluate(() => { const it = ITEM[S.queue[S.qi]], st = it.steps[S.step]; return { t: st.t, key: st.key, blocks: st.blocks, wrong: st.wrong }; });
     if (wrongFirst && info.t === 'mc') { await p.locator('#stage .o', { hasText: info.wrong[0] }).first().click(); }
     if (info.t === 'exit') await p.click(`#stage .o[data-k="${info.key}"]`);

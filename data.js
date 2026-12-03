@@ -20,7 +20,7 @@ window.LABS = [
 ];
 
 window.EXITS = [
-  { k: 'active',  label: 'ACTIVE', sub: 'she did it herself' },
+  { k: 'active',  label: 'ACTIVE', sub: 'the subject did it' },
   { k: 'passive', label: 'PLAIN PASSIVE', sub: 'be + V3: the subject received it' },
   { k: 'arr',     label: 'CAUSATIVE PASSIVE', sub: 'arranged: someone did it for her' },
   { k: 'bad',     label: 'CAUSATIVE PASSIVE', sub: 'bad experience: it happened to her' }
@@ -42,7 +42,7 @@ window.ITEMS = [
   why: 'has been + repainted: have gives the time, been + V3 is the passive. The lobby received the action.' }] },
 { id: 'T7', lab: 'tree', sent: 'Our host had the lobby repainted.', steps: [{ t: 'exit', key: 'arr',
   why: 'had + the lobby + repainted. The host arranged it; the painters did the job.' }] },
-{ id: 'T8', lab: 'tree', sent: 'Pim had made her festival dress before the festival started.', steps: [{ t: 'exit', key: 'active',
+{ id: 'T8', lab: 'tree', sent: 'Pim had made her festival dress before the festival started.', steps: [{ t: 'exit', key: 'active', hint: 'Is anything between had and made? Look where "her festival dress" sits.',
   why: 'had + made side by side = past perfect. Pim sewed the dress herself, before the festival.' }] },
 { id: 'T9', lab: 'tree', sent: 'Pim had her festival dress made.', steps: [{ t: 'exit', key: 'arr',
   why: 'had + her festival dress + made: the thing is in the middle, so a tailor made it. Pim arranged it.' }] },
@@ -52,23 +52,23 @@ window.ITEMS = [
   why: 'Sarcasm! had + our suitcases + damaged. They did not arrange it: a bad experience. The grammar is the same.' }] },
 { id: 'T12', lab: 'tree', sent: 'Nana got her hair dyed at the mall.', steps: [{ t: 'exit', key: 'arr',
   why: 'got + her hair + dyed = the informal causative passive. A hairdresser dyed it; Nana paid for it.' }] },
-{ id: 'T13', lab: 'tree', sent: 'Bow repaired her laptop screen herself.', steps: [{ t: 'exit', key: 'active',
-  why: 'repaired + her laptop screen: the subject did the job herself. Simple active.' }] },
+{ id: 'T13', lab: 'tree', sent: 'Bow repaired her laptop screen with help from a YouTube video.', steps: [{ t: 'exit', key: 'active',
+  why: 'repaired + her laptop screen: Bow did the job herself (the video only showed her how). Simple active.' }] },
 { id: 'T14', lab: 'tree', sent: 'The lift was checked by an engineer.', steps: [{ t: 'exit', key: 'passive',
   why: 'was + checked = be + V3. The lift received the action. by + an engineer is added because the doer matters for safety.' }] },
-{ id: 'T15', lab: 'tree', sent: 'Lily has had her passport stolen twice.', steps: [{ t: 'exit', key: 'bad',
+{ id: 'T15', lab: 'tree', sent: 'Lily has had her passport stolen twice.', steps: [{ t: 'exit', key: 'bad', hint: 'Two haves! has = the time. Then look: had + her passport + stolen. Where is the thing?',
   why: 'has (the time: present perfect) + had her passport stolen (causative passive). A thief took it: a bad experience.' }] },
 { id: 'T16', lab: 'tree', sent: 'Prai will have her teeth checked tomorrow.', steps: [{ t: 'exit', key: 'arr',
   why: 'will have + her teeth + checked. A dentist will check them; Prai has made the appointment.' }] },
 
 { id: 'T17', lab: 'tree', sent: 'Nana has dyed her hair three times this year.', steps: [{ t: 'exit', key: 'active',
   why: 'has + dyed side by side = present perfect. Nana dyed it herself; her hair comes after.' }] },
-{ id: 'T18', lab: 'tree', sent: 'Prai will have checked her answers by the end of the test.', steps: [{ t: 'exit', key: 'active',
+{ id: 'T18', lab: 'tree', sent: 'Prai will have checked her answers by the end of the test.', steps: [{ t: 'exit', key: 'active', hint: 'will have + checked side by side, with nothing in between. Who checks the answers?',
   why: 'will have + checked side by side = future perfect. Prai checks them herself. Compare: Prai will have her teeth checked (a dentist does it).' }] },
 
 /* ---------- 2 V3 spotter ---------- */
 { id: 'V1', lab: 'v3', steps: [
-  { t: 'tap', q: 'Tap the V3 of the action verb (what happened to the nails?).', words: ['Her', 'nails', 'have', 'been', 'painted.'], key: [4], why: 'painted is the V3 of the action. (been is also a V3, of be: it is the passive helper.)' },
+  { t: 'tap', q: 'Tap the V3 that tells you what happened to the nails (not been).', words: ['Her', 'nails', 'have', 'been', 'painted.'], key: [4], why: 'painted is the V3 of the action. (been is also a V3, of be: it is the passive helper.)' },
   { t: 'mc', q: 'What sits just before the V3?', key: 'been → PASSIVE: the nails got painted', wrong: ['have → PERFECT TENSE: she did it herself', 'have + a thing → CAUSATIVE PASSIVE', 'nothing → the V3 is the main verb'],
     why: 'been is a form of be. be + V3 = passive. have only gives the time (present perfect).' }] },
 { id: 'V2', lab: 'v3', steps: [
@@ -93,14 +93,14 @@ window.ITEMS = [
     why: 'had + the lobby + repainted: the thing in the middle. The host arranged it; painters did it.' }] },
 { id: 'V7', lab: 'v3', steps: [
   { t: 'tap', q: 'Tap the V3.', words: ['Mint', 'should', 'have', 'her', 'suitcase', 'wheel', 'fixed.'], key: [6], why: 'fixed is the V3.' },
-  { t: 'mc', q: 'What sits just before the V3?', key: 'have + a thing → CAUSATIVE PASSIVE', wrong: ['should have → PERFECT: she fixed it', 'be → PASSIVE: the wheel got fixed', 'nothing → the V3 is the main verb'],
+  { t: 'mc', q: 'What sits just before the V3?', key: 'have + a thing → CAUSATIVE PASSIVE', wrong: ['should have + V3 → MODAL PERFECT: a past mistake', 'be → PASSIVE: the wheel got fixed', 'nothing → the V3 is the main verb'],
     why: 'should have + her suitcase wheel + fixed. A repair shop should fix it. should have here = modal + have, not a tense.' }] },
 { id: 'V8', lab: 'v3', steps: [
   { t: 'tap', q: 'Tap the V3.', words: ['The', 'hotel', 'has', 'upgraded', 'the', 'pool.'], key: [3], why: 'upgraded is the V3.' },
   { t: 'mc', q: 'What sits just before the V3?', key: 'has → PERFECT TENSE: the hotel did it', wrong: ['has + a thing → CAUSATIVE PASSIVE', 'been → PASSIVE: the pool got upgraded', 'is → PASSIVE: the pool got upgraded'],
     why: 'has + upgraded side by side = present perfect, active. The pool (the thing) comes after. In grammar, the hotel is the doer. To show that workers did it for the hotel, say: The hotel has had the pool upgraded.' }] },
 { id: 'V9', lab: 'v3', steps: [
-  { t: 'tap', q: 'Tap the V3.', words: ['The', 'amenities', 'are', 'being', 'upgraded', 'this', 'week.'], key: [4], why: 'upgraded is the V3.' },
+  { t: 'tap', q: 'Tap the V3.', words: ['The', 'amenities', '(facilities)', 'are', 'being', 'upgraded', 'this', 'week.'], key: [5], why: 'upgraded is the V3.' },
   { t: 'mc', q: 'What sits just before the V3?', key: 'being → PASSIVE: the amenities are getting upgraded', wrong: ['are → PERFECT TENSE: they did it', 'are + a thing → CAUSATIVE PASSIVE', 'nothing → the V3 is the main verb'],
     why: 'are being + upgraded = be + V3, happening now. The amenities receive the action.' }] },
 { id: 'V10', lab: 'v3', steps: [
@@ -164,10 +164,10 @@ window.ITEMS = [
   { t: 'mc', q: 'Put the time on have.', key: 'will have', wrong: ['had', 'has had', 'have had'], why: 'Tomorrow = future → will have. taken never changes.' },
   { t: 'mc', q: 'What does it mean?', key: 'A future plan', wrong: ['A habit', 'Happening now', 'One time in the past'], why: 'The photographer will take it tomorrow; we arranged it.' }] },
 { id: 'M4', lab: 'time', sent: 'Your suitcase wheel is broken, and we fly on Friday. You ____ it fixed before the trip.', v3: 'fixed', steps: [
-  { t: 'mc', q: 'Choose the form of have.', key: 'should have', wrong: ['has', 'has had', 'was having'], why: 'Advice about the trip → should have (modal + have). It is not a tense.' },
+  { t: 'mc', q: 'Choose the form of have.', key: 'should have', wrong: ['had', 'have had', 'were having'], why: 'Advice about the trip → should have (modal + have). It is not a tense.' },
   { t: 'mc', q: 'What does it mean?', key: 'Advice: a good idea', wrong: ['A habit', 'Happening now', 'One time in the past'], why: 'should = advice. A repair shop should fix it for you.' }] },
 { id: 'M5', lab: 'time', sent: 'Nana ____ her laptop repaired three times since September.', v3: 'repaired', steps: [
-  { t: 'mc', q: 'Put the time on have.', key: 'has had', wrong: ['had', 'is having', 'will have'], why: 'since September = up to now → present perfect: has had. Two haves: has = the time, had = the causative.' },
+  { t: 'mc', hint: 'since = present perfect (has). Then the causative have: had. Two haves.', q: 'Put the time on have.', key: 'has had', wrong: ['had', 'is having', 'will have'], why: 'since September = up to now → present perfect: has had. Two haves: has = the time, had = the causative.' },
   { t: 'mc', q: 'What does it mean?', key: 'From September up to now', wrong: ['A future plan', 'Happening now', 'Only before another past event'], why: 'has had … since = present perfect: from September until now.' }] },
 { id: 'M6', lab: 'time', sent: 'Sorry, the pool is closed. The hotel ____ it cleaned at the moment.', v3: 'cleaned', steps: [
   { t: 'mc', q: 'Put the time on have.', key: 'is having', wrong: ['had', 'has had', 'will have'], why: 'at the moment = now → is having. cleaned stays cleaned.' },
@@ -176,7 +176,7 @@ window.ITEMS = [
   { t: 'mc', q: 'Put the time on have.', key: 'was having', wrong: ['is having', 'has had', 'will have'], why: 'When I called (past) + in the middle of it → past continuous: was having.' },
   { t: 'mc', q: 'What does it mean?', key: 'In progress at a past moment', wrong: ['A habit', 'A future plan', 'From then up to now'], why: 'It was happening when I called, so she couldn\'t talk.' }] },
 { id: 'M8', lab: 'time', sent: 'Ploy ____ her nails painted every month.', v3: 'painted', steps: [
-  { t: 'mc', q: 'Put the time on have.', key: 'has', wrong: ['have', 'having', 'is have'], why: 'every month = a habit → present simple. Ploy = she → has.' },
+  { t: 'mc', q: 'Put the time on have.', key: 'has', wrong: ['had', 'is having', 'will have'], why: 'every month = a habit, now → present simple: has. (had would put the habit in the past; is having = only now.)' },
   { t: 'mc', q: 'What does it mean?', key: 'A habit', wrong: ['One time in the past', 'Happening now', 'A future plan'], why: 'has her nails painted every month = a regular service she arranges.' }] },
 { id: 'M9', lab: 'time', sent: 'Bow didn\'t ____ her dress made. She sewed it herself.', v3: 'made', steps: [
   { t: 'mc', q: 'Choose the form of have.', key: 'have', wrong: ['had', 'has', 'having'], why: 'After didn\'t, use the base form: didn\'t have. The time is already on did.' },
@@ -189,15 +189,16 @@ window.ITEMS = [
   { t: 'mc', q: 'Pim sewed the dress herself, before the festival. Which sentence says this?', key: 'Pim had made her dress.', wrong: ['Pim had her dress made.', 'Pim had her dress making.', 'Pim was made her dress.'],
     why: 'had + made side by side = past perfect: she did it herself.' }] },
 { id: 'W2', lab: 'twin', steps: [
-  { t: 'mc', q: 'Ploy straightened her own hair at home. Which sentence says this?', key: 'Ploy has straightened her hair.', wrong: ['Ploy has her hair straightened.', 'Ploy has her hair straighten.', 'Ploy\'s hair has straightened.'],
+  { t: 'mc', q: 'Ploy straightened her own hair at home. Which sentence says this?', key: 'Ploy has straightened her hair.', wrong: ['Ploy has her hair straightened.', 'Ploy has her hair straighten.', 'Ploy was straightened her hair.'],
     why: 'has + straightened side by side = present perfect. Ploy did it herself.' },
   { t: 'mc', q: 'A hairdresser straightens Ploy\'s hair for her. Which sentence says this?', key: 'Ploy has her hair straightened.', wrong: ['Ploy has straightened her hair.', 'Ploy has her hair straightening.', 'Ploy is straightened her hair.'],
-    why: 'has + her hair + coloured: someone else does it.' }] },
+    why: 'has + her hair + straightened: the thing is in the middle, so someone else (a hairdresser) does it.' }] },
 { id: 'W3', lab: 'twin', steps: [
   { t: 'mc', q: 'Someone took Fah\'s phone. Which sentence says this?', key: 'Fah had her phone stolen.', wrong: ['Fah had stolen her phone.', 'Fah had her phone steal.', 'Fah was stolen her phone.'],
     why: 'had + her phone + stolen = a bad experience: it happened to her.' },
-  { t: 'mc', q: 'What does "Fah had stolen her phone" mean?', key: 'Fah took the phone herself, earlier', wrong: ['A thief took Fah\'s phone', 'Fah paid someone to take it', 'The phone is being taken now'],
-    why: 'had + stolen side by side = past perfect: Fah did the stealing (of someone\'s phone). Very different!' }] },
+  { t: 'mc', q: 'What does "Fah had stolen Mai\'s phone" mean?', key: 'Fah took Mai\'s phone herself, earlier', wrong: ['A thief took Fah\'s phone', 'Fah paid someone to take it', 'Mai\'s phone is being taken now'],
+    hint: 'had + stolen side by side: who did the stealing?',
+    why: 'had + stolen side by side = past perfect: Fah did the stealing herself. Compare: Fah had her phone stolen (a thief took HER phone).' }] },
 { id: 'W4', lab: 'twin', steps: [
   { t: 'mc', q: 'Our host repainted the lobby herself, before we arrived. Which sentence says this?', key: 'Our host had repainted the lobby.', wrong: ['Our host had the lobby repainted.', 'Our host had the lobby repaint.', 'Our host was repainted the lobby.'],
     why: 'had + repainted side by side = past perfect: she did it herself, before we arrived.' },
@@ -234,7 +235,7 @@ window.ITEMS = [
   { t: 'mc', q: 'Make the question.', key: 'Will they have the pool upgraded?', wrong: ['Do they will have the pool upgraded?', 'Will they having the pool upgraded?', 'Have they will the pool upgraded?'],
     why: 'will is the helper: Will they have the pool upgraded?' }] },
 { id: 'Q7', lab: 'ask', steps: [
-  { t: 'mc', q: 'Here "it" is the empty it of "It is raining". Which sentence does NOT work?', key: 'It had my hair cut.', wrong: ['It has rained all day.', 'She has had her hair cut.', 'I had my hair cut.'],
+  { t: 'mc', q: 'Here "it" is the empty it of "It is raining". Which sentence does NOT work?', key: 'It had my nails done.', wrong: ['It has rained all day.', 'She has had her nails done.', 'I had my nails done.'],
     why: 'Perfect have is only a helper, so the empty "it" is fine: It has rained. Causative have is a main verb: its subject must be someone (a person, a hotel, a school) who can arrange things or have things happen to them. An empty "it" cannot.' }] },
 { id: 'Q8', lab: 'ask', sent: 'Lily has her essays checked by a tutor.', steps: [
   { t: 'mc', q: 'Make the negative.', key: 'Lily doesn\'t have her essays checked by a tutor.', wrong: ['Lily hasn\'t her essays checked by a tutor.', 'Lily doesn\'t has her essays checked by a tutor.', 'Lily isn\'t have her essays checked by a tutor.'],
@@ -261,10 +262,10 @@ window.ITEMS = [
   { t: 'mc', q: 'Choose the missing words.', key: 'was stolen', wrong: ['had stolen', 'stole', 'had been stealing'], why: 'The phone is the subject and received the action: be + V3 = was stolen.' }] },
 { id: 'F10', lab: 'form', sent: 'We are having the classroom ____ this weekend.', hintVerb: 'repaint', steps: [
   { t: 'mc', q: 'Choose the form.', key: 'repainted', wrong: ['repaint', 'repainting', 'to repaint'], why: 'are having (a plan) + the classroom + repainted.' }] },
-{ id: 'F11', lab: 'form', sent: 'The amenities ____ upgraded this week.', steps: [
+{ id: 'F11', lab: 'form', sent: 'The amenities (hotel facilities) ____ upgraded this week.', steps: [
   { t: 'mc', q: 'Choose the missing words.', key: 'are being', wrong: ['are having', 'have being', 'is being'], why: 'Passive, happening now: are being + V3. amenities = plural → are.' }] },
 { id: 'F12', lab: 'form', sent: 'Prai has ____ her passport renewed twice.', steps: [
-  { t: 'mc', q: 'Choose the missing word.', key: 'had', wrong: ['been', 'being', 'have'], why: 'has (time) + had + her passport + renewed: causative passive in the present perfect.' }] },
+  { t: 'mc', hint: 'Did the passport do anything, or did Prai arrange it? has + ___ + her passport + renewed.', q: 'Choose the missing word.', key: 'had', wrong: ['been', 'being', 'have'], why: 'has (time) + had + her passport + renewed: causative passive in the present perfect.' }] },
 /* ---------- added after the Fable review (2 Dec 2026): side-by-side stress tests, modal/future twins, get, by + doer, wh-questions ---------- */
 { id: 'V12', lab: 'v3', steps: [
   { t: 'tap', q: 'Tap the V3.', words: ['Ploy', 'has', 'already', 'painted', 'her', 'nails.'], key: [3], why: 'painted is the V3.' },
@@ -272,7 +273,7 @@ window.ITEMS = [
     why: 'Words like already, just and never can sit between has and the V3. It is still has + painted: Ploy did it herself. Her nails come after.' }] },
 { id: 'V13', lab: 'v3', steps: [
   { t: 'tap', q: 'Tap the V3.', words: ['Has', 'Ploy', 'painted', 'her', 'nails?'], key: [2], why: 'painted is the V3.' },
-  { t: 'mc', q: 'Ploy sits between Has and the V3. Is this the causative passive?', key: 'No. Ploy is the subject of a question → PERFECT TENSE', wrong: ['Yes. Has + a thing + V3 → CAUSATIVE PASSIVE', 'No. It is PASSIVE: Ploy got painted', 'Yes. Someone painted Ploy'],
+  { t: 'mc', hint: 'Questions move the helper to the front. Who or what got painted: Ploy, or her nails?', q: 'Ploy sits between Has and the V3. Is this the causative passive?', key: 'No. Ploy is the subject of a question → PERFECT TENSE', wrong: ['Yes. Has + a thing + V3 → CAUSATIVE PASSIVE', 'No. It is PASSIVE: Ploy got painted', 'Yes. Someone painted Ploy'],
     why: 'In a question the helper has jumps in front of the subject. Ask "Who or what got painted?" Her nails, and they come after the V3. The causative question is: Does Ploy have her nails painted?' }] },
 { id: 'W7', lab: 'twin', steps: [
   { t: 'mc', q: 'Advice for next week: a repair shop can do the job. Which sentence says this?', key: 'Mint should have the wheel fixed.', wrong: ['Mint should have fixed the wheel.', 'Mint should have the wheel fix.', 'Mint should be fixed the wheel.'],
@@ -280,7 +281,7 @@ window.ITEMS = [
   { t: 'mc', q: 'What does "Mint should have fixed the wheel" mean?', key: 'She did not fix it, and that was a mistake', wrong: ['A repair shop should fix it next week', 'She fixed it, and it was a good idea', 'A repair shop is fixing it now'],
     why: 'should have + fixed side by side = a past mistake (she did not do it). Move the wheel into the middle and it becomes advice about a service.' }] },
 { id: 'W8', lab: 'twin', steps: [
-  { t: 'mc', q: 'By 9 tomorrow the job will be finished, and we will do it ourselves. Which sentence says this?', key: 'We will have taken our class photo by 9.', wrong: ['We will have our class photo taken by 9.', 'We will have our class photo take by 9.', 'Our class photo will have taken by 9.'],
+  { t: 'mc', q: 'We will take our class photo ourselves, and it will be done before 9 tomorrow. Which sentence says this?', key: 'We will have taken our class photo by 9.', wrong: ['We will have our class photo taken by 9.', 'We will have our class photo take by 9.', 'Our class photo will have taken by 9.'],
     why: 'will have + taken side by side = future perfect: we do it ourselves, before 9.' },
   { t: 'mc', q: 'A photographer will do it for us. Which sentence says this?', key: 'We will have our class photo taken.', wrong: ['We will have taken our class photo.', 'We will have our class photo taking.', 'We will be taken our class photo.'],
     why: 'will have + our class photo + taken: the thing is in the middle, so someone else takes it.' }] },
@@ -290,7 +291,7 @@ window.ITEMS = [
   { t: 'mc', q: 'Nana writes the same idea in a formal email. Change one word.', key: 'got → had', wrong: ['got → was', 'dyed → dye', 'got → has been'],
     why: 'get + thing + V3 is casual. have + thing + V3 is neutral and fits formal writing: Nana had her hair dyed.' }] },
 { id: 'W9', lab: 'twin', steps: [
-  { t: 'mc', q: 'You want to NAME the doer first. Which sentence is correct?', key: 'Pim had a tailor make her dress.', wrong: ['Pim had a tailor made her dress.', 'Pim had a tailor to make her dress.', 'Pim had a tailor making by her dress.'],
+  { t: 'mc', hint: 'After have + person, use the base verb with no to: have someone do.', q: 'Name the doer (the tailor) BEFORE the dress. Which sentence is correct?', key: 'Pim had a tailor make her dress.', wrong: ['Pim had a tailor made her dress.', 'Pim had a tailor to make her dress.', 'Pim had a tailor making by her dress.'],
     why: 'have + person + base verb (no to): the person does the action, so the verb is active: make.' },
   { t: 'mc', q: 'Now put the dress in the middle and keep the doer.', key: 'Pim had her dress made by a tailor.', wrong: ['Pim had her dress make by a tailor.', 'Pim had made her dress by a tailor.', 'Pim was made her dress by a tailor.'],
     why: 'have + thing + V3: the dress got made, so use the V3. The doer is often not named, but you can add by + doer when it matters.' }] },
@@ -299,5 +300,16 @@ window.ITEMS = [
     why: 'Same event, same thief. The plain passive talks about the phone; the causative passive talks about Fah and what happened to her. Formal reports often prefer: Her phone was stolen.' }] },
 { id: 'B13', lab: 'build', ctx: 'You love Bow\'s dress. You want the name of the tailor\'s shop.', steps: [
   { t: 'order', q: 'Build the question.', blocks: ['Where', 'did', 'you', 'have', 'that dress', 'made?'],
-    why: 'Question word + did + subject + have (base form) + thing + V3. The thing stays in the middle.' }] }
+    why: 'Question word + did + subject + have (base form) + thing + V3. The thing stays in the middle.' }] },
+{ id: 'M10', lab: 'time', sent: 'We ____ the classroom repainted next weekend. The painters are booked.', v3: 'repainted', steps: [
+  { t: 'mc', q: 'Put the time on have.', key: 'are having', wrong: ['had', 'have had', 'were having'], why: 'A fixed arrangement in the future → are having (present continuous for plans). will have also works, but it is not offered here.' },
+  { t: 'mc', q: 'What does it mean?', key: 'A future plan', wrong: ['Happening now', 'A habit', 'One time in the past'], why: 'next weekend + booked = a plan.' }] },
+{ id: 'T19', lab: 'tree', sent: 'Mai got her phone stolen because she left it on the table.', steps: [{ t: 'exit', key: 'bad',
+  why: 'got + her phone + stolen: a bad experience. With get it can hint she was partly to blame (she left it out).' }] },
+{ id: 'Q10', lab: 'ask', sent: 'Mint has had her suitcase wheel fixed.', steps: [
+  { t: 'mc', q: 'Make the question.', key: 'Has Mint had her suitcase wheel fixed?', wrong: ['Does Mint have had her suitcase wheel fixed?', 'Has Mint her suitcase wheel fixed?', 'Had Mint had her suitcase wheel fixed?'],
+    why: 'has is the helper (the time), so it moves to the front. had stays: it is the causative have.' }] },
+{ id: 'Q11', lab: 'ask', sent: 'Mint has had her suitcase wheel fixed.', steps: [
+  { t: 'mc', q: 'Make it negative, with yet.', key: 'Mint hasn\'t had her suitcase wheel fixed yet.', wrong: ['Mint doesn\'t have had her suitcase wheel fixed yet.', 'Mint hasn\'t her suitcase wheel fixed yet.', 'Mint hasn\'t had fixed her suitcase wheel yet.'],
+    why: 'has is the helper, so the negative is hasn\'t. Then the causative stays whole: had + her suitcase wheel + fixed.' }] }
 ];

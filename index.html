@@ -92,10 +92,10 @@ select,input[type=text]{font:inherit;font-size:20px;padding:12px;border:2px soli
 .rule .rbody p{margin:4px 0}
 .sx{animation:sh .35s} @keyframes sh{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 .pop{animation:pp .3s} @keyframes pp{0%{transform:scale(.7);opacity:0}70%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
-#thumb{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%) scale(.3);font-size:130px;pointer-events:none;opacity:0;z-index:99;filter:drop-shadow(0 6px 14px rgba(0,0,0,.25))}
+#thumb{position:fixed;left:50%;top:24%;transform:translate(-50%,-50%) scale(.3);font-size:130px;pointer-events:none;opacity:0;z-index:99;filter:drop-shadow(0 6px 14px rgba(0,0,0,.25))}
 #thumb.go{animation:th .95s ease-out forwards}
 @keyframes th{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}55%{opacity:1;transform:translate(-50%,-55%) scale(1)}100%{opacity:0;transform:translate(-50%,-75%) scale(.9)}}
-#pts{position:fixed;left:50%;top:60%;transform:translateX(-50%);font-weight:900;font-size:30px;color:var(--g);opacity:0;pointer-events:none;z-index:99}
+#pts{position:fixed;left:50%;top:34%;transform:translateX(-50%);font-weight:900;font-size:30px;color:var(--g);opacity:0;pointer-events:none;z-index:99}
 #pts.go{animation:pt 1s ease-out forwards} @keyframes pt{0%{opacity:0;transform:translate(-50%,10px)}30%{opacity:1}100%{opacity:0;transform:translate(-50%,-40px)}}
 .big{font-family:'Fraunces',serif;font-size:56px;font-weight:900;color:var(--navy);line-height:1}
 .labbar{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 0}
@@ -104,6 +104,9 @@ select,input[type=text]{font:inherit;font-size:20px;padding:12px;border:2px soli
 .tree div{border-radius:10px;padding:6px 4px;background:#fff;border:2px solid var(--line);color:var(--mut)}
 .tree .on{color:var(--navy);border-color:var(--navy);background:var(--goldf)}
 @media(max-width:520px){.tree{grid-template-columns:1fr 1fr}.top .brand{font-size:17px}}
+@media(max-width:520px){body.ingame .top .brand{font-size:0}body.ingame .top .brand small{font-size:13px}}
+.ibtn{min-width:44px;height:44px}.rule summary{padding:10px 0}.w,.bk{min-width:44px}
+.sent,.ctx,.fb{scroll-margin-top:80px}
 footer{margin-top:26px;color:var(--mut);font-size:14px;text-align:center}
 </style>
 </head>
@@ -124,6 +127,7 @@ footer{margin-top:26px;color:var(--mut);font-size:14px;text-align:center}
   <div class="card">
     <h1>Who really did it?</h1>
     <p class="lead">Find the V3. Look one step to the left. Then ask: <b>did the subject do it herself?</b></p>
+    <p class="lead" style="font-size:14px">🔔 Can't hear the ding on an iPhone or iPad? Turn the silent switch off and the volume up.</p>
     <div class="tree" aria-hidden="true"><div>ACTIVE<br>she did it</div><div>PLAIN PASSIVE<br>be + V3</div><div>CAUSATIVE<br>arranged</div><div>CAUSATIVE<br>bad experience</div></div>
     <div class="modes">
       <button class="mode train" id="goTrain"><span class="em">🧪</span><b>Training</b><span>Practise one lab at a time. No clock, no points.</span></button>
@@ -149,8 +153,8 @@ footer{margin-top:26px;color:var(--mut);font-size:14px;text-align:center}
     <div class="msg" id="joinMsg"></div>
   </div>
   <div class="card"><h2>How to score</h2>
-    <p>First try <b>+10</b> · second try <b>+5</b> · a whole question right first time <b>+5 bonus</b>. Wrong twice: we show the answer and you move on.</p>
-    <p class="lead" style="margin-top:6px">The labs come in a random cycle: tree, V3 spotter, sandwich builder, time machine, twin trap, questions and form fixer.</p></div>
+    <p>First try <b>+10</b> · second try <b>+5</b> · a two-step question all right first time <b>+5 bonus</b>. Wrong twice: we show the answer and you move on.</p>
+    <p class="lead" style="margin-top:6px">The seven labs come in a random mix, never the same lab twice in a row: tree, V3 spotter, sandwich builder, time machine, twin trap, questions and form fixer. One full cycle is every question once; then you can keep going.</p></div>
 </section>
 
 <!-- WAIT -->
@@ -191,7 +195,7 @@ footer{margin-top:26px;color:var(--mut);font-size:14px;text-align:center}
 </div>
 
 <script src="config.js?v=2"></script>
-<script src="data.js?v=2"></script>
+<script src="data.js?v=3"></script>
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -203,10 +207,10 @@ const KEY='causlab-v1', PKEY='causlab-progress', SKEY='causlab-sound';
 
 /* ---------- rules shown under each lab ---------- */
 const RULES={
- tree:'<p><b>Did the subject do the action herself?</b> YES → <b>ACTIVE</b> (Ploy cleaned the room herself. Ploy has painted her nails.)</p><p>NO → <b>What is the subject?</b></p><p>• a thing that received the action → <b>PLAIN PASSIVE</b>: be + V3 (The lobby was repainted.)</p><p>• a person, done to HER thing → <b>CAUSATIVE PASSIVE</b>: have / get + thing + V3. Two meanings from the story: <b>arranged</b> (Our host had the lobby repainted) or <b>bad experience</b> (Fah had her phone stolen).</p>',
- v3:'<p>A V3 never names the doer. It points to the thing that got V-ed. Look one step left:</p><p>• <b>is / was / been / being</b> + V3 → PASSIVE (Her nails have been painted.)</p><p>• <b>have / has / had</b> + V3 side by side → PERFECT TENSE: she did it (She has painted her nails.)</p><p>• <b>have + a thing</b> + V3 → CAUSATIVE PASSIVE (She has her nails painted.)</p>',
+ tree:'<p><b>Did the subject do the action itself / herself?</b> YES → <b>ACTIVE</b> (Ploy cleaned the room herself. Ploy has painted her nails.)</p><p>NO → <b>What is the subject?</b></p><p>• a thing that received the action → <b>PLAIN PASSIVE</b>: be + V3 (The lobby was repainted.)</p><p>• a person, done to HER thing → <b>CAUSATIVE PASSIVE</b>: have / get + thing + V3. Two meanings from the story: <b>arranged</b> (Our host had the lobby repainted) or <b>bad experience</b> (Fah had her phone stolen).</p>',
+ v3:'<p>A V3 never names the doer. It points to the thing that got V-ed. Look one step left:</p><p>• <b>is / was / been / being</b> + V3 → PASSIVE (Her nails have been painted.)</p><p>• <b>have / has / had</b> + V3 side by side → PERFECT TENSE: she did it (She has painted her nails.)</p><p>• <b>have + a thing</b> + V3 → CAUSATIVE PASSIVE (She has her nails painted.)</p><p>• Watch out: <b>already, just, never</b> can sit between have and the V3, and in a question the helper jumps over the subject: <b>Has Ploy painted…?</b> is still the PERFECT. Ask "Who or what got V-ed?"</p>',
  build:'<p>The sandwich: <b>person + have + THING + V3</b>. The thing must sit in the middle.</p><p>had made the dress → she did it herself (past perfect). had the dress made → someone else did it.</p><p>be + V3 when the thing is the subject: The lobby was repainted.</p>',
- time:'<p><b>Only have changes. The V3 stays frozen.</b></p><p>has (habit) · is having (now) · was having (in progress, past) · had (past) · has had (up to now) · will have (future) · should have (advice: modal + have, not a tense) · didn\'t have (negative).</p>',
+ time:'<p><b>Only have changes. The V3 stays frozen.</b></p><p>has (habit) · is having (now) · are having (a fixed plan) · was having (in progress, past) · had (past) · has had (up to now) · will have (future) · should have (advice: modal + have, not a tense) · didn\'t have (negative).</p>',
  twin:'<p>Same words, different order, different meaning.</p><p><b>had made it</b> → she did it herself (past perfect)</p><p><b>had it made</b> → a professional did it (causative passive)</p><p><b>has been checked</b> → passive perfect: the thing is the subject.</p>',
  ask:'<p>Two kinds of have. <b>Helper have</b> (perfect tense) moves to the front: Has she painted her nails?</p><p><b>Main-verb have</b> (causative) needs do / does / did: Does she have her nails painted? Did Bow have that dress made? No, she didn\'t have it made.</p><p>Other helpers move as usual: Is she having…? Will they have…?</p>',
  form:'<p>be + V3 = passive · have + V3 = perfect (active) · have + been + V3 = passive perfect · have / get + thing + V3 = causative passive.</p><p>After have + thing, always the V3: stolen (not stole), fixed (not fix / fixing / to fix).</p><p>get = informal, for services. Add by + doer only when the doer matters.</p>'
@@ -270,20 +274,26 @@ async function api(method,body){
 let S=null;   // {mode:'train'|'solo'|'class', name, lab, queue, qi, step, score, asked, first, second, streak, bestStreak, cases, clean, epoch}
 let T={expirationMs:0,running:false,skew:0};
 let cur=null; // per-step UI state
-function cycleQueue(){ /* random cycle through the labs: one item from each lab in a shuffled lab order, repeated */
+function cycleQueue(prev){ /* random cycle through all items; never the same lab twice in a row (weighted by items left) */
   const pools={}; LABS.forEach(l=>pools[l.id]=shuffle(byLab(l.id)));
-  const q=[]; let last='';
-  while(LABS.some(l=>pools[l.id].length)){
-    let order=shuffle(LABS.map(l=>l.id).filter(id=>pools[id].length));
-    if(order.length>1 && order[0]===last) order.push(order.shift());
-    order.forEach(id=>q.push(pools[id].shift())); last=order[order.length-1];
+  const q=[]; let last=prev||'';
+  for(;;){
+    const ids=LABS.map(l=>l.id).filter(id=>pools[id].length); if(!ids.length) break;
+    const total=ids.reduce((a,id)=>a+pools[id].length,0), big=ids.reduce((a,id)=>pools[id].length>pools[a].length?id:a,ids[0]);
+    let pick;
+    if(pools[big].length>total-pools[big].length && big!==last) pick=big;
+    else { const c=ids.filter(id=>id!==last); const pool=c.length?c:ids; let r=Math.random()*pool.reduce((a,id)=>a+pools[id].length,0);
+      pick=pool.find(id=>(r-=pools[id].length)<0)||pool[pool.length-1]; }
+    q.push(pools[pick].shift()); last=pick;
   }
   return q;
 }
 function fresh(mode,name,lab){ return {mode,name:name||'',lab:lab||'',queue:mode==='train'?shuffle(byLab(lab)):cycleQueue(),qi:0,step:0,
   score:0,asked:0,first:0,second:0,streak:0,bestStreak:0,cases:0,clean:true,epoch:'',tries:0,answered:false}; }
-function save(){ try{ if(S&&S.mode!=='train') localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
-function load(){ try{ const s=JSON.parse(localStorage.getItem(KEY)); if(s&&s.mode&&s.queue&&s.queue.every(id=>ITEM[id])) return s; }catch(e){} return null; }
+const TKEY='causlab-train';
+function save(){ try{ if(S) localStorage.setItem(S.mode==='train'?TKEY:KEY,JSON.stringify(S)); }catch(e){} }
+function clearTrain(){ try{ localStorage.removeItem(TKEY); }catch(e){} }
+function load(){ for(const k of [KEY,TKEY]){ try{ const s=JSON.parse(localStorage.getItem(k)); if(s&&s.mode&&s.queue&&s.queue.every(id=>ITEM[id])) return s; }catch(e){} } return null; }
 function show(v){ ['vHome','vJoin','vWait','vPlay','vDone'].forEach(x=>$(x).classList.toggle('hide',x!==v)); window.scrollTo(0,0); }
 const game=()=>S&&S.mode!=='train';
 function hud(){
@@ -291,12 +301,13 @@ function hud(){
   $('scoreP').classList.toggle('hide',!game()); $('streakP').classList.toggle('hide',!game());
   $('clock').classList.toggle('hide',!(S&&S.mode==='class'));
   if(game()){ $('score').textContent=S.score; $('streak').textContent=S.streak; }
-  $('who').textContent=!S?'English 4 · Unit 6 · Who really did it?':S.mode==='train'?'Training · '+LAB[S.lab].name:(S.name?S.name+' · ':'')+(S.mode==='class'?'Class Game':'Solo Game');
+  document.body.classList.toggle('ingame',game());
+  $('who').textContent=!S?'English 4 · Unit 6 · Who really did it?':S.mode==='train'?'Training · '+LAB[S.lab].name:(S.name?S.name:(S.mode==='class'?'Class Game':'Solo Game'));
 }
 
 /* ---------- home ---------- */
 function home(){
-  S=null; cur=null; hud(); show('vHome'); $('labsCard').classList.add('hide');
+  S=null; cur=null; show('vHome'); hud(); $('labsCard').classList.add('hide');
 }
 function drawLabs(){
   $('labGrid').innerHTML=LABS.map((l,i)=>{ const n=byLab(l.id).length, d=Object.keys(PROG[l.id]||{}).filter(k=>ITEM[k]).length;
@@ -307,10 +318,10 @@ $('goTrain').onclick=()=>{ drawLabs(); const c=$('labsCard'); c.classList.remove
 $('goSolo').onclick=()=>openJoin('solo');
 $('goClass').onclick=()=>openJoin('class');
 $('brand').onclick=()=>{ if(!S||S.mode==='train') home(); };
-function startTrain(lab){ S=fresh('train','',lab); route(); }
+function startTrain(lab){ S=fresh('train','',lab); save(); route(); }
 
 /* ---------- join ---------- */
-let HAS_ROSTER=false, JOINMODE='solo';
+let HAS_ROSTER=false, JOINMODE='solo', CONFIRM='';
 function openJoin(m){
   JOINMODE=m; $('joinMsg').textContent=''; $('joinBtn').disabled=false;
   $('joinTitle').textContent=m==='class'?'🏆 Class Game':'🎮 Solo Game';
@@ -336,9 +347,10 @@ async function join(){
   $('joinBtn').disabled=true; $('joinMsg').textContent='Connecting…';
   try{ const r=await api('POST',{action:'register',team:n,mode:'class'});
     S=fresh('class',n); S.epoch=String(r.epoch||'');
+    if(r.saved&&r.saved.score&&HAS_ROSTER&&CONFIRM!==n){ CONFIRM=n; $('joinMsg').textContent='This name already has '+r.saved.score+' points on the board. If this is you, tap Join again.'; $('joinBtn').disabled=false; return; }
     if(r.saved&&r.saved.score){ if(HAS_ROSTER){ ['score','asked','first','second','bestStreak','cases'].forEach(k=>S[k]=r.saved[k]||0); }
       else { $('joinMsg').textContent='That nickname is already playing. Add your class number.'; S=null; $('joinBtn').disabled=false; return; } }
-    applyTimer(r); save(); if(!r.saved) sync(); route(); }
+    applyTimer(r); save(); $('joinMsg').textContent=''; if(!r.saved) sync(); route(); }
   catch(e){ $('joinMsg').textContent='Could not reach the board. Try again, or use Solo Game.'; }
   $('joinBtn').disabled=false;
 }
@@ -349,10 +361,10 @@ $('name').addEventListener('keydown',e=>{ if(e.key==='Enter') join(); });
 let leaveArmed=null;
 $('homeBtn').onclick=()=>{
   const b=$('homeBtn');
-  if(S&&S.mode==='class'&&!leaveArmed){ b.classList.add('sure'); b.textContent='Sign out?'; leaveArmed=setTimeout(()=>{leaveArmed=null;b.classList.remove('sure');b.textContent='✕';},4000); return; }
+  if(S&&S.mode!=='train'&&!leaveArmed){ b.classList.add('sure'); b.textContent=S.mode==='class'?'Sign out?':'Quit?'; leaveArmed=setTimeout(()=>{leaveArmed=null;b.classList.remove('sure');b.textContent='✕';},4000); return; }
   clearTimeout(leaveArmed); leaveArmed=null; b.classList.remove('sure'); b.textContent='✕';
   if(S&&S.mode!=='train'){ try{localStorage.removeItem(KEY);}catch(e){} }
-  if(S&&S.mode==='train'){ S=null; hud(); show('vHome'); drawLabs(); $('labsCard').classList.remove('hide'); return; }
+  if(S&&S.mode==='train'){ clearTrain(); S=null; hud(); show('vHome'); drawLabs(); $('labsCard').classList.remove('hide'); return; }
   home();
 };
 $('waitSoloBtn').onclick=()=>{ if(!S) return; S=fresh('solo',S.name); save(); route(); };
@@ -365,11 +377,12 @@ function applyTimer(r){
   if(S&&S.mode==='class'&&r.epoch&&S.epoch&&String(r.epoch)!==String(S.epoch)){ const n=S.name; S=fresh('class',n); S.epoch=String(r.epoch); save(); hud(); api('POST',{action:'register',team:n,mode:'class'}).catch(()=>{}); route(); return; }
   if(S&&S.mode==='class'&&r.epoch&&!S.epoch){ S.epoch=String(r.epoch); save(); }
 }
-let sending=false, dirty=false;
+let sending=false, dirty=false, lastSent='';
 async function sync(){
   if(!S||S.mode!=='class') return;
   if(sending){dirty=true;return;} sending=true;
-  try{ applyTimer(await api('POST',{action:'score',team:S.name,mode:'class',epoch:S.epoch,score:S.score,asked:S.asked,first:S.first,second:S.second,bestStreak:S.bestStreak,cases:S.cases})); }catch(e){}
+  const sig=S.score+':'+S.asked;
+  try{ const r=await api('POST',{action:'score',team:S.name,mode:'class',epoch:S.epoch,score:S.score,asked:S.asked,first:S.first,second:S.second,bestStreak:S.bestStreak,cases:S.cases}); if(r&&r.ok&&!r.stale) lastSent=sig; applyTimer(r); }catch(e){}
   sending=false; if(dirty){dirty=false;sync();} else tick();
 }
 const remaining=()=>T.expirationMs-(Date.now()+T.skew);
@@ -384,7 +397,7 @@ function tick(){
 setInterval(tick,500);
 let pollN=0;
 setInterval(async()=>{ if(!S||S.mode!=='class') return; pollN++;
-  if($('vWait').classList.contains('hide')&&$('vDone').classList.contains('hide')&&pollN%3) return;
+  if(S.asked&&lastSent!==S.score+':'+S.asked){ sync(); return; }   /* retry a score that did not reach the board */
   try{ applyTimer(await api('GET')); tick(); }catch(e){} },4000);
 
 /* ---------- routing ---------- */
@@ -392,7 +405,7 @@ function route(){
   hud();
   if(!S){ show('vHome'); return; }
   if(!roundLive()){
-    const over=T.expirationMs>0;
+    const over=T.expirationMs>0; if(over&&S.mode==='class'&&S.asked&&lastSent!==S.score+':'+S.asked) sync();
     $('waitTitle').innerHTML=over?'Time’s up!':'Waiting for the round to start';
     $('waitMsg').textContent=over?'Pens down. Look at the board for the podium.':'Watch the board. Your first question opens when T.Chris starts the timer.';
     $('waitScore').textContent=over?'⭐ '+S.score:''; $('waitWho').textContent=S.name;
@@ -404,7 +417,7 @@ function route(){
 function done(){
   if(S.mode==='train'){
     $('doneTitle').textContent=LAB[S.lab].icon+' '+LAB[S.lab].name+': complete!';
-    $('doneBig').textContent=S.first+' / '+S.asked; $('doneMsg').textContent='steps right first time. Try the next lab, or play the Solo Game.';
+    $('doneBig').textContent=S.first+' / '+S.asked; $('doneMsg').textContent='steps right first time ('+S.queue.length+' questions). Try the next lab, or play the Solo Game.';
     $('moreBtn').textContent='Do this lab again';
   } else {
     $('doneTitle').textContent='Every lab cleared!'; $('doneBig').textContent='⭐ '+S.score;
@@ -413,8 +426,8 @@ function done(){
   }
   show('vDone');
 }
-$('moreBtn').onclick=()=>{ if(S.mode==='train'){ S=fresh('train','',S.lab); } else { S.queue=S.queue.concat(cycleQueue()); save(); } route(); };
-$('doneHome').onclick=()=>{ if(S&&S.mode==='train'){ S=null; show('vHome'); hud(); drawLabs(); $('labsCard').classList.remove('hide'); } else home(); };
+$('moreBtn').onclick=()=>{ if(S.mode==='train'){ S=fresh('train','',S.lab); save(); } else { S.queue=S.queue.concat(cycleQueue(ITEM[S.queue[S.queue.length-1]].lab)); save(); } route(); };
+$('doneHome').onclick=()=>{ if(S&&S.mode==='train'){ clearTrain(); S=null; show('vHome'); hud(); drawLabs(); $('labsCard').classList.remove('hide'); } else home(); };
 
 /* ---------- key positions: each of 4 positions twice per 8 questions, never 3 in a row ---------- */
 let POS=[], LASTP=[];
@@ -434,12 +447,13 @@ function sentHtml(it){
 }
 function render(){
   const it=ITEM[S.queue[S.qi]], st=it.steps[S.step], lab=LAB[it.lab];
-  cur={it,st,tries:S.tries||0,locked:false,placed:[]};
+  cur={it,st,tries:S.tries||0,locked:false,placed:[],t0:Date.now()};
   $('labChip').innerHTML=lab.icon+' '+esc(lab.name);
-  $('counter').textContent=S.mode==='train'?(S.qi+1)+' / '+S.queue.length:'Question '+(S.qi+1)+(it.steps.length>1?' · step '+(S.step+1)+' of '+it.steps.length:'');
+  $('counter').textContent=S.mode==='train'?(S.qi+1)+' / '+S.queue.length:'Question '+(S.qi+1)+' / '+S.queue.length+(it.steps.length>1?' · step '+(S.step+1)+'/'+it.steps.length:'');
   $('ctx').classList.toggle('hide',!it.ctx); $('ctx').textContent=it.ctx||'';
-  $('sent').innerHTML=st.t==='tap'?'':sentHtml(it);
-  $('sent').classList.toggle('hide',st.t==='tap'||!it.sent);
+  const s0=it.steps[0];
+  if(st.t!=='tap'&&!it.sent&&s0.t==='tap'){ $('sent').innerHTML=s0.words.map((w,i)=>s0.key.includes(i)?'<span class="frozen" style="font-size:22px">'+esc(w)+'</span>':esc(w)).join(' ').replace('🔒',''); $('sent').classList.remove('hide'); }
+  else { $('sent').innerHTML=st.t==='tap'?'':sentHtml(it); $('sent').classList.toggle('hide',st.t==='tap'||!it.sent); }
   $('fbox').innerHTML=''; ['resetBtn','checkBtn','nextBtn'].forEach(b=>$(b).classList.add('hide'));
   $('ruleBody').innerHTML=RULES[it.lab]; $('ruleBox').open=false;
   const stepTag=it.steps.length>1?`<span class="stp">${S.step+1}/${it.steps.length}</span>`:'';
@@ -450,7 +464,7 @@ function render(){
   if(S.answered){ /* reload after answering: do not re-score */ finishStep(true); }
 }
 function renderExit(it,st,tag){
-  $('stage').innerHTML=`<div class="q">${tag}Who really did it? Follow the tree.</div><div class="opts">${EXITS.map(e=>`<button class="o ex-${e.k}" data-k="${e.k}">${e.label}<span class="sub">${esc(e.sub)}</span></button>`).join('')}</div>`;
+  $('stage').innerHTML=`<div class="q">${tag}Did the subject do it herself? Follow the tree.</div><div class="opts">${EXITS.map(e=>`<button class="o ex-${e.k}" data-k="${e.k}">${e.label}<span class="sub">${esc(e.sub)}</span></button>`).join('')}</div>`;
   document.querySelectorAll('#stage .o').forEach(b=>b.onclick=()=>answer(b.dataset.k===st.key,b,()=>{ const k=document.querySelector(`#stage .o[data-k="${st.key}"]`); k.classList.add('reveal'); },EXIT_PATH[st.key]));
 }
 function renderMC(it,st,tag){
@@ -458,14 +472,13 @@ function renderMC(it,st,tag){
   const long=opts.some(o=>o.length>26);
   $('stage').innerHTML=`<div class="q">${tag}${esc(st.q)}</div><div class="opts${long?' one':''}">${opts.map(o=>`<button class="o">${esc(o)}</button>`).join('')}</div>`;
   document.querySelectorAll('#stage .o').forEach(b=>b.onclick=()=>answer(b.textContent===st.key,b,()=>{ [...document.querySelectorAll('#stage .o')].find(x=>x.textContent===st.key).classList.add('reveal'); },null,()=>{
-    const g=$('gap'); if(g&&(it.lab!=='twin')) { g.textContent=st.key.split(' → ')[0]; g.classList.add('pop'); } }));
+    const g=$('gap'); if(g&&it.lab!=='twin'&&S.step===0) { g.textContent=st.key.split(' → ')[0]; g.classList.add('pop'); } }));
 }
 function renderTap(it,st,tag){
   $('stage').innerHTML=`<div class="q">${tag}${esc(st.q)}</div><div class="words">${st.words.map((w,i)=>`<button class="w" data-i="${i}">${esc(w)}</button>`).join('')}</div>`;
   document.querySelectorAll('#stage .w').forEach(b=>b.onclick=()=>answer(st.key.includes(+b.dataset.i),b,()=>{ st.key.forEach(i=>document.querySelector(`#stage .w[data-i="${i}"]`).classList.add('right')); },null,()=>{
     st.key.forEach(i=>{ const w=document.querySelector(`#stage .w[data-i="${i}"]`); w.classList.add('right'); const l=document.querySelector(`#stage .w[data-i="${i-1}"]`); if(l) l.classList.add('left'); }); }));
 }
-function blockCls(t){ if(/^(had|has|have|having|is having|will have|was having|got|get|didn't|Did)$/i.test(t)) return 'hv'; if(/(ed|en|ne|ade|aken|olen)[.?]?$/.test(t)&&t.split(' ').length===1) return 'v3'; return ''; }
 function renderOrder(it,st,tag){
   const endM=(st.blocks[st.blocks.length-1].match(/[.?]$/)||[''])[0], strip=b=>b.replace(/[.?]$/,'');
   const key=st.blocks.map(strip); let pool; let n=0; do{ pool=shuffle(key.map((t,i)=>i)); n++; }while(n<50&&pool.every((v,i)=>v===i));
@@ -474,7 +487,7 @@ function renderOrder(it,st,tag){
   const draw=()=>{
     $('slot').innerHTML=(cur.placed.map((i,j)=>`<button class="bk" data-j="${j}">${esc(key[i])}</button>`).join('')||'<span style="color:var(--mut);font-weight:700">Tap the blocks below…</span>')+`<span style="font-weight:900;font-size:26px;color:var(--mut);margin-left:-2px">${endM}</span>`;
     $('pool').innerHTML=cur.pool.filter(i=>!cur.placed.includes(i)).map(i=>`<button class="bk" data-i="${i}">${esc(key[i])}</button>`).join('');
-    document.querySelectorAll('#pool .bk').forEach(b=>b.onclick=()=>{ if(cur.locked) return; cur.placed.push(+b.dataset.i); draw(); });
+    document.querySelectorAll('#pool .bk').forEach(b=>b.onclick=()=>{ if(cur.locked||Date.now()-cur.t0<450) return; cur.placed.push(+b.dataset.i); draw(); });
     document.querySelectorAll('#slot .bk').forEach(b=>b.onclick=()=>{ if(cur.locked) return; cur.placed.splice(+b.dataset.j,1); draw(); });
     $('checkBtn').disabled=cur.placed.length!==key.length;
   };
@@ -493,7 +506,7 @@ function renderOrder(it,st,tag){
 
 /* ---------- answering ---------- */
 function answer(ok,el,reveal,path,onRight,special){
-  if(cur.locked) return;
+  if(cur.locked||Date.now()-cur.t0<450) return;
   if(ok){
     cur.locked=true; ding();
     let gain=''; if(game()){ const r=award(true); gain='+'+(r.pts+r.bonus); } else trainMark(true);
@@ -524,20 +537,21 @@ function award(ok){
   if(ok){ if(cur.tries===0){pts=10;S.first++;S.streak++;S.bestStreak=Math.max(S.bestStreak,S.streak);} else {pts=5;S.second++;S.clean=false;S.streak=0;} }
   else { S.streak=0; S.clean=false; }
   if(S.step===cur.it.steps.length-1){ S.cases++; if(S.clean&&cur.it.steps.length>1&&ok&&cur.tries===0) bonus=5; }
-  S.score+=pts+bonus; S.answered=true; S.tries=0; save(); hud(); sync();
+  S.lastOk=ok; S.score+=pts+bonus; S.answered=true; S.tries=0; save(); hud(); sync();
   return {pts,bonus};
 }
 function trainMark(ok){
-  S.asked++; if(ok&&cur.tries===0) S.first++; S.answered=true; S.tries=0;
+  S.asked++; if(ok&&cur.tries===0) S.first++; S.lastOk=ok; S.answered=true; S.tries=0;
   if(S.step===cur.it.steps.length-1){ PROG[S.lab]=PROG[S.lab]||{}; PROG[S.lab][cur.it.id]=1; saveProg(); }
 }
 function finishStep(reload){
-  if(reload){ cur.locked=true; fb('ok',esc(cur.st.why)); }
+  if(reload){ cur.locked=true; fb(S.lastOk===false?'no':'ok',esc(cur.st.why)); }
   $('checkBtn').classList.add('hide'); $('resetBtn').classList.add('hide'); $('nextBtn').classList.remove('hide');
   $('nextBtn').textContent=S.step<cur.it.steps.length-1?'Next step →':'Next →';
-  setTimeout(()=>{ try{ $('nextBtn').scrollIntoView({behavior:'smooth',block:'nearest'}); }catch(e){} },120);
+  setTimeout(()=>{ try{ $('nextBtn').scrollIntoView({behavior:'smooth',block:'nearest'}); $('fbox').scrollIntoView({behavior:'smooth',block:'nearest'}); }catch(e){} },120);
 }
 $('nextBtn').onclick=()=>{
+  if(!S||!S.answered) return;
   S.answered=false; S.tries=0; S.step++;
   if(S.step>=cur.it.steps.length){ S.step=0; S.qi++; S.clean=true; }
   save(); route();
